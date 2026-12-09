@@ -38,7 +38,7 @@
 
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
 body {
   min-height: 100vh; min-height: 100dvh; overflow-x: clip;
   font: 400 var(--t3)/1.65 var(--form); color: var(--pen); word-break: keep-all; overflow-wrap: anywhere;
@@ -236,7 +236,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .back { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; color: #fff; text-decoration: none; font-size: var(--t5); --w: .07em; }
 .back::before { content: ""; width: 10px; height: 10px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; rotate: 45deg; filter: drop-shadow(1px 1px 0 var(--pen)); }
 .bar-no { color: var(--gold); font-size: var(--t4); --w: .07em; }
-#app { max-width: 36rem; margin: 0 auto; padding: calc(var(--s7) + var(--s2)) var(--s4) calc(var(--s7) + var(--safe-b)); }
+#app { overflow-x: clip; max-width: 36rem; margin: 0 auto; padding: calc(var(--s7) + var(--s2)) var(--s4) calc(var(--s7) + var(--safe-b)); }
 
 /* 종이: 아래는 톱니로 뜯기고, 뒤에 한 장이 비스듬히 겹쳐 있다 */
 .paper {
@@ -429,3 +429,30 @@ button.cell:active { box-shadow: 0 0 0 var(--side), 0 2px 0 var(--pen); translat
   .hints { margin-left: calc(var(--s4) * -1); margin-right: calc(var(--s4) * -1); padding-left: var(--s4); padding-right: var(--s4); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* 결과 스티커 그림 */
+.art {
+  width: 136px; height: 136px; margin: 0 auto var(--s4); padding: var(--s3);
+  border: var(--line) solid var(--pen); border-radius: 50%;
+  background: var(--pattern), var(--bg); box-shadow: 0 5px 0 var(--deep), 0 8px 0 var(--pen);
+  animation: pop .45s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+.art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes pop { from { transform: scale(.5) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.count + .lead + .row, .art + .count { margin-top: 0; }
+.xcard .art { width: 88px; height: 88px; padding: var(--s2); margin-bottom: var(--s3); background: #fff; box-shadow: 0 4px 0 var(--pen); animation: none; }
+.bingo-count .art { width: 96px; height: 96px; padding: var(--s2); margin-bottom: var(--s3); }
+
+/* 가로 줄은 마우스로 끌 수 있고, 넓은 화면에서는 줄바꿈해서 다 보여 줘요 */
+.filters, .hints { cursor: grab; }
+.filters.dragging, .hints.dragging { cursor: grabbing; user-select: none; }
+.filters.dragging *, .hints.dragging * { pointer-events: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .tools { grid-template-columns: 1fr; }
+  .search { max-width: 34rem; }
+  .filters { flex-wrap: wrap; overflow: visible; cursor: auto; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .hints { flex-wrap: wrap; overflow: visible; cursor: auto; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+  .hints > span { width: 100%; }
+}

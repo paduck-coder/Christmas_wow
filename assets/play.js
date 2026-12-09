@@ -81,6 +81,7 @@ function testResult(a, n, fromLink) {
     compare = h("div", { class: "compare" }, `${f.n || "친구"}님은 ${B.types[fc][0]}. ${B.axes.length}가지 중 ${same}가지가 같아요.`);
   }
   screen(
+    artEl(artFor(B, t[0])),
     h("p", { class: "who" }, who),
     h("div", { class: "result-name" }, t[0]),
     h("p", { class: "result-line" }, t[1]),
@@ -89,7 +90,7 @@ function testResult(a, n, fromLink) {
       ? row(btn("나도 해 보기", () => { setFriend({ a, n }); clearHash(); testIntro(); }))
       : row(
         btn("결과 링크 보내기", () => shareLink(linkWith({ a, n }), `${who}: ${t[0]}`, B.id + "-share")),
-        btn("이미지로 저장", () => saveImage(B, { who, big: t[0], sub: `${t[1]}\n\n${t[2]}` }), "btn ghost"),
+        btn("이미지로 저장", () => saveImage(B, { who, big: t[0], sub: `${t[1]}\n\n${t[2]}`, art: artFor(B, t[0]) }), "btn ghost"),
         btn("다시 하기", testIntro, "text-btn")));
 }
 
@@ -134,13 +135,14 @@ function cupRun() {
 function cupEnd(w, second) {
   const f = friend(), n = store.get("name", "");
   screen(
+    artEl(artFor(B, B.items[w])),
     h("p", { class: "who" }, n ? `${n}님의 1등` : "나의 1등"),
     h("div", { class: "result-name trophy" }, B.items[w]),
     second != null ? lead(`아깝게 2등은 ${B.items[second]}`) : null,
     f ? h("div", { class: "compare" }, `${f.n || "친구"}님의 1등은 ${B.items[f.c]}. ${f.c === w ? "똑같이 골랐어요!" : "서로 달랐어요."}`) : null,
     row(
       btn("결과 링크 보내기", () => shareLink(linkWith({ c: w, n }), `${B.title} 1등: ${B.items[w]}`, B.id + "-share")),
-      btn("이미지로 저장", () => saveImage(B, { who: n ? `${n}님의 1등` : "나의 1등", big: B.items[w], sub: second != null ? `2등은 ${B.items[second]}` : "" }), "btn ghost"),
+      btn("이미지로 저장", () => saveImage(B, { who: n ? `${n}님의 1등` : "나의 1등", big: B.items[w], sub: second != null ? `2등은 ${B.items[second]}` : "", art: artFor(B, B.items[w]) }), "btn ghost"),
       btn("다시 하기", cupIntro, "text-btn")));
 }
 
@@ -187,6 +189,7 @@ function pickResult(i, n, fromLink) {
     ? btn("다시 뽑기", () => { const j = pickIndex(""); spin(j, () => pickResult(j, "", false)); }, "text-btn")
     : btn("다른 이름으로", pickIntro, "text-btn");
   screen(
+    artEl(artFor(B, name + " " + desc)),
     h("p", { class: "who" }, who),
     h("div", { class: "result-name" }, name),
     desc ? h("p", { class: "result-line" }, desc) : null,
@@ -194,7 +197,7 @@ function pickResult(i, n, fromLink) {
       ? row(btn(B.mode === "random" ? "나도 뽑기" : "내 결과 보기", () => { clearHash(); pickIntro(); }))
       : row(
         btn("링크 보내기", () => shareLink(linkWith({ i, n }), `${B.title}: ${name}`, B.id + "-share")),
-        btn("이미지로 저장", () => saveImage(B, { who, big: name, sub: desc }), "btn ghost"),
+        btn("이미지로 저장", () => saveImage(B, { who, big: name, sub: desc, art: artFor(B, name + " " + desc) }), "btn ghost"),
         again));
 }
 
@@ -237,11 +240,11 @@ function quizEnd(s, n) {
   const msg = s === N ? "만점! 크리스마스 박사예요." : s >= N * 0.6 ? "꽤 잘 아는 편이에요." : s > 0 ? "이제 알았으니 다음엔 만점이에요." : "괜찮아요, 오늘 다 배웠잖아요.";
   const who = n ? `${n}님의 점수` : "나의 점수";
   screen(
-    h("p", { class: "who" }, who), h("div", { class: "score" }, `${s} / ${N}`), lead(msg),
+    artEl(s >= N * 0.6 ? "trophy" : "snowman"), h("p", { class: "who" }, who), h("div", { class: "score" }, `${s} / ${N}`), lead(msg),
     f ? h("div", { class: "compare" }, `${f.n || "친구"}님은 ${f.s}개. ${s > f.s ? "내가 이겼어요!" : s === f.s ? "비겼어요." : "친구가 이겼어요."}`) : null,
     row(
       btn("점수 링크 보내기", () => shareLink(linkWith({ s, n }), `${B.title} ${s}/${N}`, B.id + "-share")),
-      btn("이미지로 저장", () => saveImage(B, { who, big: `${s} / ${N}`, sub: msg }), "btn ghost"),
+      btn("이미지로 저장", () => saveImage(B, { who, big: `${s} / ${N}`, sub: msg, art: s >= N * 0.6 ? "trophy" : "snowman" }), "btn ghost"),
       btn("다시 풀기", quizIntro, "text-btn")));
 }
 
@@ -285,6 +288,7 @@ function balEnd(p, n) {
       hasF && p[i] !== f.p[i] ? h("em", null, `${f.n || "친구"}님은 ${q[f.p[i] === "a" ? 0 : 1]}`) : null);
   }));
   screen(
+    artEl(hasF ? (same / p.length >= .5 ? "heart" : "party") : artFor(B, B.title)),
     h("p", { class: "who" }, n ? `${n}님의 선택` : "나의 선택"),
     hasF ? h("div", { class: "score" }, `${Math.round((same / p.length) * 100)}% 같아요`) : null,
     hasF ? lead(`${f.n || "친구"}님과 ${p.length}문제 중 ${same}문제를 똑같이 골랐어요.`) : lead("링크를 보내면 친구가 고른 것과 비교할 수 있어요."),
@@ -313,12 +317,12 @@ function genMake(n) {
 function genResult(n, fromLink) {
   const { big, sub } = genMake(n), who = `${n}님의 결과`;
   screen(
-    h("p", { class: "who" }, who), h("div", { class: "result-name" }, big), sub ? h("p", { class: "result-line" }, sub) : null,
+    artEl(artFor(B, big)), h("p", { class: "who" }, who), h("div", { class: "result-name" }, big), sub ? h("p", { class: "result-line" }, sub) : null,
     fromLink
       ? row(btn("나도 만들기", () => { clearHash(); genIntro(); }))
       : row(
         btn("링크 보내기", () => shareLink(linkWith({ n }), `${B.title}: ${big}`, B.id + "-share")),
-        btn("이미지로 저장", () => saveImage(B, { who, big, sub }), "btn ghost"),
+        btn("이미지로 저장", () => saveImage(B, { who, big, sub, art: artFor(B, big) }), "btn ghost"),
         btn("다른 이름으로", genIntro, "text-btn")));
 }
 
@@ -341,7 +345,7 @@ function bingoBoard(s, onTap) {
 }
 function bingoCount(s) {
   const L = bingoLines(s), m = [...s].filter(x => x === "1").length;
-  return h("p", { class: "bingo-count" }, h("b", null, L ? `빙고 ${L}줄` : "아직 빙고 전"), `  도장 ${m}개`);
+  return h("div", { class: "bingo-count" }, L ? artEl(L >= 3 ? "trophy" : "star") : null, h("b", null, L ? `빙고 ${L}줄` : "아직 빙고 전"), `도장 ${m}개`);
 }
 E.bingo = () => {
   const P = hp(), bb = P.get("b") || "";
@@ -380,6 +384,7 @@ function bingoView(s, n) {
 /* 카드 */
 function cardEl({ t, f, m }) {
   return h("div", { class: `xcard s-${B.style}` },
+    artEl(artFor(B)),
     h("p", { class: "xcard-head" }, B.heading),
     t ? h("p", { class: "xcard-to" }, `${t}에게`) : null,
     h("p", { class: "xcard-msg" }, m || "여기에 메시지가 들어가요."),
@@ -398,6 +403,8 @@ function cardEdit(init) {
   const from = h("input", { type: "text", maxlength: "12", value: init.f || store.get("name", ""), placeholder: "예: 막내" });
   const msg = h("textarea", { maxlength: "300", rows: "5", placeholder: "하고 싶은 말을 써 주세요" });
   const preview = h("div", { class: "preview" });
+  const hintsRow = h("div", { class: "hints" }, h("span", null, "예시 문구"), B.hints.map(x => btn(x, () => { msg.value = x; upd(); }, "hint")));
+  dragScroll(hintsRow);
   const upd = () => preview.replaceChildren(cardEl({ t: cleanName(to.value), f: cleanName(from.value), m: msg.value.trim() }));
   [to, from, msg].forEach(el => el.addEventListener("input", upd));
   upd();
@@ -406,7 +413,7 @@ function cardEdit(init) {
     h("label", { class: "field" }, h("span", null, "받는 사람"), to),
     h("label", { class: "field" }, h("span", null, "보내는 사람"), from),
     h("label", { class: "field" }, h("span", null, "메시지 (300자까지)"), msg),
-    h("div", { class: "hints" }, h("span", null, "예시 문구"), B.hints.map(x => btn(x, () => { msg.value = x; upd(); }, "hint"))),
+    hintsRow,
     preview,
     row(btn("카드 링크 만들기", () => {
       const m = msg.value.trim();
@@ -420,7 +427,7 @@ function cardOpen(o) {
   const env = btn("", () => {
     screen(cardEl(o), row(
       btn("답장 카드 쓰기", () => { clearHash(); cardEdit({ t: o.f, f: o.t }); }),
-      btn("이미지로 저장", () => saveImage(B, { who: o.t ? `${o.t}에게` : "", big: B.heading, sub: `${o.m}${o.f ? `\n\n${o.f} 보냄` : ""}` }), "btn ghost")));
+      btn("이미지로 저장", () => saveImage(B, { who: o.t ? `${o.t}에게` : "", big: B.heading, sub: `${o.m}${o.f ? `\n\n${o.f} 보냄` : ""}`, art: artFor(B) }), "btn ghost")));
   }, `envelope s-${B.style}`);
   env.append(h("b", null, `${o.t || "당신"}에게 카드가 왔어요`), h("span", null, "눌러서 열어 보세요"));
   screen(env);
@@ -441,7 +448,7 @@ E.dday = () => {
   };
   tick();
   setInterval(tick, 1000);
-  screen(box, note, row(btn("디데이 링크 보내기", () => shareLink(location.href.split("#")[0], `크리스마스까지 D-${daysToXmas()}`, B.id + "-share"))));
+  screen(artEl(daysToXmas() === 0 ? "santa" : daysToXmas() <= 1 ? "gift" : "snowman"), box, note, row(btn("디데이 링크 보내기", () => shareLink(location.href.split("#")[0], `크리스마스까지 D-${daysToXmas()}`, B.id + "-share"))));
 };
 
 /* 다른 상자 */

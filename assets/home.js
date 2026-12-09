@@ -19,6 +19,7 @@ const chip = (k, label, n) => h("button", {
 }, label, h("small", null, String(n)));
 filters.append(chip("all", "전체", BOX.length), ...Object.keys(KINDS).filter(k => counts[k]).map(k => chip(k, KINDS[k].label, counts[k])));
 
+dragScroll(filters);
 $("#q").addEventListener("input", e => { query = e.target.value.trim(); render(); });
 $("#lucky").addEventListener("click", () => {
   const pool = BOX.filter(b => !opened.has(b.id));

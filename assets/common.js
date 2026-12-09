@@ -179,7 +179,7 @@ function roundRect(g, x, y, w, hgt, r) {
   g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hgt, r); g.arcTo(x + w, y + hgt, x, y + hgt, r);
   g.arcTo(x, y + hgt, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
 }
-async function saveImage(b, { who = "", big, sub = "" }) {
+async function saveImage(b, { who = "", big, sub = "", art = "" }) {
   track(b.id + "-image");
   try { await document.fonts.ready; } catch (e) { /* 기본 글꼴로 그려요 */ }
   const W = 1080, H = 1350, c = document.createElement("canvas");
@@ -202,19 +202,31 @@ async function saveImage(b, { who = "", big, sub = "" }) {
   g.fillStyle = PEN; g.font = `500 36px ${F_FORM}`;
   let y = Y + 180;
   for (const l of wrapText(g, b.title, BW - 140)) { g.fillText(l, W / 2, y); y += 48; }
+  if (art && typeof artImage === "function") {
+    const img = await artImage(art), cy = y + 120, r = 104;
+    g.fillStyle = PEN; g.beginPath(); g.arc(W / 2, cy + 12, r, 0, 7); g.fill();
+    g.fillStyle = K.bg; g.strokeStyle = PEN; g.lineWidth = 6; g.beginPath(); g.arc(W / 2, cy, r, 0, 7); g.fill(); g.stroke();
+    if (img) g.drawImage(img, W / 2 - 78, cy - 82, 156, 164);
+    y += 262;
+  }
   if (who) { g.fillStyle = K.color; g.font = `40px ${F_SIGN}`; g.fillText(who, W / 2, y + 36); y += 66; }
   g.font = `92px ${F_SIGN}`;
   let size = 92, bl = wrapText(g, big, BW - 140);
   if (bl.length > 3) { size = 70; g.font = `70px ${F_SIGN}`; bl = wrapText(g, big, BW - 140); }
-  y += 110;
-  bl.slice(0, 4).forEach(l => {
+  y += art ? 96 : 110;
+  bl.slice(0, 3).forEach(l => {
     const w = g.measureText(l).width;
     g.fillStyle = "#FFE45C"; g.fillRect(W / 2 - w / 2 - 10, y - size * .42, w + 20, size * .46);
     g.fillStyle = PEN; g.fillText(l, W / 2, y); y += size * 1.22;
   });
   g.fillStyle = "#3a3d5c"; g.font = `400 36px ${F_FORM}`;
   y += 16;
-  for (const l of wrapText(g, sub, BW - 160)) { if (y > Y + BH - 50) break; g.fillText(l, W / 2, y); y += 54; }
+  const sl = wrapText(g, sub, BW - 160).filter((l, i, a) => l || (a[i - 1] && i < a.length - 1));
+  for (let i = 0; i < sl.length; i++) {
+    const last = y + 54 > Y + BH - 50;
+    if (y > Y + BH - 50) break;
+    g.fillText(last && i < sl.length - 1 ? sl[i].replace(/.$/, "…") : sl[i], W / 2, y); y += 54;
+  }
   sticker(SITE, W / 2, H - 80, 58, "#fff");
   c.toBlob(blob => {
     if (!blob) { toast("이미지를 만들지 못했어요. 화면을 캡처해 주세요."); return; }
@@ -223,4 +235,25 @@ async function saveImage(b, { who = "", big, sub = "" }) {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     toast("이미지를 저장했어요.");
   }, "image/png");
+}
+
+// 가로로 넘기는 줄(종류 필터, 예시 문구)을 마우스로도 끌어서 넘길 수 있게 해요.
+function dragScroll(el) {
+  let down = false, moved = false, sx = 0, sl = 0;
+  el.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    down = true; moved = false; sx = e.clientX; sl = el.scrollLeft;
+  });
+  window.addEventListener("pointermove", e => {
+    if (!down) return;
+    const dx = e.clientX - sx;
+    if (Math.abs(dx) > 5) { moved = true; el.classList.add("dragging"); }
+    if (moved) el.scrollLeft = sl - dx;
+  });
+  window.addEventListener("pointerup", () => { down = false; el.classList.remove("dragging"); });
+  el.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  el.addEventListener("wheel", e => {
+    if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault(); el.scrollLeft += e.deltaY;
+  }, { passive: false });
 }
