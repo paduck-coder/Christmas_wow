@@ -456,3 +456,10 @@ button.cell:active { box-shadow: 0 0 0 var(--side), 0 2px 0 var(--pen); translat
   .hints { flex-wrap: wrap; overflow: visible; cursor: auto; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   .hints > span { width: 100%; }
 }
+/* 모바일에서 '아무거나 열기' 버튼이 메모지 밖으로 나가던 문제 */
+.tools { grid-template-columns: minmax(0, 1fr); }
+.search > * { min-width: 0; }
+.search input { width: 0; }
+.search .btn { white-space: nowrap; }
+@media (max-width: 400px) { .search .btn { padding: 0 var(--s3); font-size: var(--t2); } }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) { .tools { grid-template-columns: minmax(0, 1fr); } }
