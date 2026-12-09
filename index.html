@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14523A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="크리스마스 상자 100">
+<meta property="og:description" content="유형 테스트, 월드컵, 뽑기, 카드까지. 크리스마스 놀이 100가지">
+<meta property="og:image" content="https://내아이디.github.io/저장소이름/og.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<title>크리스마스 상자 100</title>
+<meta name="description" content="유형 테스트, 월드컵, 뽑기, 카드까지. 하나씩 열어 보는 크리스마스 놀이 100가지">
+</head>
+<body class="home">
+<header class="shop">
+  <h1><svg viewBox="0 0 580 300" role="img" aria-label="크리스마스 상자 100"><text class="edge deep" transform="translate(66 127) rotate(-6)">크</text><text class="edge deep" transform="translate(178 133) rotate(4)">리</text><text class="edge deep" transform="translate(290 125) rotate(-3)">스</text><text class="edge deep" transform="translate(402 135) rotate(5)">마</text><text class="edge deep" transform="translate(514 128) rotate(-4)">스</text><text class="edge deep" transform="translate(118 277) rotate(5)">상</text><text class="edge deep" transform="translate(232 271) rotate(-4)">자</text><text class="edge" transform="translate(66 118) rotate(-6)">크</text><text class="edge" transform="translate(178 124) rotate(4)">리</text><text class="edge" transform="translate(290 116) rotate(-3)">스</text><text class="edge" transform="translate(402 126) rotate(5)">마</text><text class="edge" transform="translate(514 119) rotate(-4)">스</text><text class="edge" transform="translate(118 268) rotate(5)">상</text><text class="edge" transform="translate(232 262) rotate(-4)">자</text><text class="rim" transform="translate(66 118) rotate(-6)">크</text><text class="rim" transform="translate(178 124) rotate(4)">리</text><text class="rim" transform="translate(290 116) rotate(-3)">스</text><text class="rim" transform="translate(402 126) rotate(5)">마</text><text class="rim" transform="translate(514 119) rotate(-4)">스</text><text class="rim" transform="translate(118 268) rotate(5)">상</text><text class="rim" transform="translate(232 262) rotate(-4)">자</text><text class="fill" transform="translate(66 118) rotate(-6)" fill="#FF6B6B">크</text><text class="fill" transform="translate(178 124) rotate(4)" fill="#FFD23F">리</text><text class="fill" transform="translate(290 116) rotate(-3)" fill="#4FC585">스</text><text class="fill" transform="translate(402 126) rotate(5)" fill="#58AEFA">마</text><text class="fill" transform="translate(514 119) rotate(-4)" fill="#FF8A3D">스</text><text class="fill" transform="translate(118 268) rotate(5)" fill="#FF7FA9">상</text><text class="fill" transform="translate(232 262) rotate(-4)" fill="#B9A4FF">자</text><g class="orn" transform="translate(440 218) rotate(-8)"><rect x="-20" y="-92" width="40" height="26" rx="6" class="cap"/><circle r="78" cy="4" class="ball-edge"/><circle r="70" class="ball"/><path d="M-66 -12 Q0 12 66 -12" class="band"/><path d="M-60 30 Q0 54 60 30" class="band"/><text class="edge" y="34">100</text><text class="rim" y="28">100</text><text y="28" class="num">100</text></g></svg></h1>
+  <p class="shop-sub">테스트, 월드컵, 뽑기, 카드까지. 마음에 드는 상자를 하나씩 열어 보세요.</p>
+  <p class="dday" id="dday"></p>
+  <div class="awning" aria-hidden="true"></div>
+</header>
+<main class="shelf">
+  <div class="tools">
+    <nav class="filters" id="filters" aria-label="상자 종류"></nav>
+    <div class="search">
+      <label class="sr" for="q">상자 이름으로 찾기</label>
+      <input id="q" type="search" placeholder="상자 이름으로 찾기">
+      <button type="button" id="lucky" class="btn">아무거나 열기</button>
+    </div>
+    <p class="opened" id="opened"></p>
+  </div>
+  <div class="doors" id="doors"></div>
+  <p class="empty" id="empty" hidden>찾는 상자가 없어요. 다른 말로 찾아보세요.</p>
+</main>
+<footer class="foot">친구에게 보낸 결과는 링크 안에만 담기고, 어디에도 저장되지 않아요.</footer>
+<script src="config.js"></script>
+<script src="assets/common.js"></script>
+<script src="data/tests.js"></script>
+<script src="data/cups.js"></script>
+<script src="data/picks.js"></script>
+<script src="data/quiz.js"></script>
+<script src="data/more.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
